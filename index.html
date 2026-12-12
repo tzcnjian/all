@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西子乐园 · 首页</title>
+<meta name="description" content="西子乐园导航：西子学校模拟器、西子食堂、东子高中、烟火祝福">
+<style>
+:root{
+  --bg:#0e1a2b;
+  --bg2:#14243a;
+  --card:#1b2e48;
+  --card-hover:#243a5c;
+  --text:#eaf2fb;
+  --sub:#9fb3cc;
+  --gold:#ffd76a;
+  --red:#ff5d5d;
+  --green:#4ade80;
+  --purple:#b48cff;
+  --cyan:#67e8f9;
+  --line:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1200px 700px at 50% -10%, #1d3350 0%, var(--bg) 55%, #0a1420 100%);
+  color:var(--text);
+  min-height:100%;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+.hero{text-align:center;margin-bottom:40px}
+.hero .logo{
+  font-size:15px;letter-spacing:.35em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:14px;font-weight:600;
+}
+.hero h1{
+  font-size:34px;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(120deg,#fff 0%,#ffe9a8 50%,#ffd76a 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:12px;
+}
+.hero p{color:var(--sub);font-size:15px;line-height:1.7}
+.grid{display:flex;flex-direction:column;gap:18px}
+
+/* 主入口（大） */
+.card{
+  position:relative;display:block;text-decoration:none;color:inherit;
+  border-radius:20px;padding:28px 28px;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.card:hover{transform:translateY(-3px);background:var(--card-hover);box-shadow:0 18px 50px -18px rgba(0,0,0,.6)}
+.card.big{
+  padding:40px 30px;
+  background:linear-gradient(135deg,#2a4266 0%,#1b2e48 100%);
+  border:1px solid rgba(255,215,106,.25);
+}
+.card .badge{
+  display:inline-block;font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;
+  margin-bottom:14px;font-weight:600;
+}
+.card .title{font-size:22px;font-weight:800;margin-bottom:6px}
+.card.big .title{font-size:30px}
+.card .desc{color:var(--sub);font-size:14px;line-height:1.6}
+.card .arrow{
+  position:absolute;right:24px;top:50%;transform:translateY(-50%);
+  font-size:26px;opacity:.45;transition:opacity .2s, transform .2s;
+}
+.card:hover .arrow{opacity:1;transform:translate(4px,-50%)}
+
+/* 颜色主题 */
+.c-xizi .badge{background:rgba(255,93,93,.16);color:var(--red)}
+.c-cook .badge{background:rgba(255,215,106,.16);color:var(--gold)}
+.c-high .badge{background:rgba(180,140,255,.16);color:var(--purple)}
+.c-fire .badge{background:rgba(103,232,249,.16);color:var(--cyan)}
+
+/* 随机食堂 */
+.c-cook .rand-hint{font-size:12px;color:var(--gold);margin-top:10px;opacity:.85}
+.c-cook .rand-hint span{display:inline-block;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+.foot{text-align:center;margin-top:44px;color:var(--sub);font-size:12px;line-height:1.9}
+.foot a{color:var(--sub);text-decoration:none;border-bottom:1px dotted var(--sub)}
+.foot a:hover{color:var(--gold);border-color:var(--gold)}
+
+@media (max-width:600px){
+  .hero h1{font-size:28px}
+  .card.big .title{font-size:24px}
+  .card{padding:22px}
+  .card.big{padding:30px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.card:hover{transition:none;transform:none}
+  .rand-hint span{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">XIZI PARK</div>
+    <h1>西子乐园</h1>
+    <p>一所学校，一间食堂，一束烟火。<br>欢迎回来，随便逛逛。</p>
+  </div>
+
+  <div class="grid">
+    <!-- 1. 西子学校模拟器（大入口） -->
+    <a class="card big c-xizi" href="https://xizi.me/" data-entry="xizi">
+      <span class="badge">主站 · 旗舰</span>
+      <div class="title">杭州西子实验学校模拟器</div>
+      <div class="desc">回到西子，当一天学生或老师。三年青春、上百个选择，都在这里。</div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- 2. 西子食堂（随机进入 cook/game） -->
+    <a class="card c-cook" href="#" id="cookEntry" data-entry="cook">
+      <span class="badge">小游戏 · 随机落座</span>
+      <div class="title">西子食堂</div>
+      <div class="desc">60 秒炒一锅。点一下，随机带你进一号或二号食堂。</div>
+      <div class="rand-hint">🎲 <span>点我随机进入</span></div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- 3. 东子高中 -->
+    <a class="card c-high" href="https://high.xizi.me/" data-entry="high">
+      <span class="badge">新作 · 模拟器</span>
+      <div class="title">东子实验高中模拟器</div>
+      <div class="desc">拿一个人设，过三年荒诞高中。每个选择都有代价，毕业时看看你活成了谁。</div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- 4. 烟火 -->
+    <a class="card c-fire" href="https://yan.xizi.me/" data-entry="fire">
+      <span class="badge">2027 · 春节</span>
+      <div class="title">烟火 · 许个愿</div>
+      <div class="desc">亲手放一场烟花，把祝福写进春天。明年春节，这里会很亮。</div>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="foot">
+    西子乐园 · 由 <a href="https://xizi.me/">西子工作室</a> 出品<br>
+    问题反馈请联系站长
+  </div>
+</div>
+
+<script>
+(function(){
+  var cookEntry = document.getElementById('cookEntry');
+  if(cookEntry){
+    cookEntry.addEventListener('click', function(e){
+      e.preventDefault();
+      // 随机进入一号或二号食堂（内容一致，随机落座）
+      var url = Math.random() < 0.5
+        ? 'https://cook.xizi.me/'
+        : 'https://game.xizi.me/';
+      window.location.href = url;
+    });
+  }
+})();
+</script>
+</body>
+</html>
