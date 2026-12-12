@@ -3,179 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>西子乐园 · 门户</title>
-<meta name="description" content="西子乐园：一所学校，一间食堂，一所高中，一束烟火。">
+<title>Laerrus 项目总站</title>
+<meta name="description" content="Laerrus 项目总站：西子学校模拟器、西子食堂、东子高中、烟火祝福。">
 <style>
+/* 字体：毛体（标题）+ 霞鹜文楷（正文），复用主站 CDN */
+@font-face{
+  font-family:"MaoCao";
+  src:url("https://xizi.me/fonts/xz-mao.woff2") format("woff2");
+  font-weight:100 900;font-display:swap;
+}
+@font-face{
+  font-family:"LXGW WenKai";
+  src:url("https://xizi.me/fonts/xz-main.woff2") format("woff2");
+  font-weight:100 900;font-display:swap;
+}
+
 :root{
-  --bg0:#0b0910;
-  --bg1:#141019;
-  --bg2:#2a2233;
-  --gold:#e6b95c;
-  --gold-hi:#f0d79a;
-  --gold-lo:#b99355;
-  --ink:#f5efe0;
-  --sub:#a89bb0;
-  --line:rgba(230,185,92,.14);
-  --line-soft:rgba(255,255,255,.06);
-  --red:#ff6b6b;
-  --purple:#b48cff;
-  --cyan:#6fe0e8;
-  --green:#6fdc9b;
+  --bg:#f6f3ec;
+  --bg2:#efe9dd;
+  --card:#ffffff;
+  --ink:#2c2418;
+  --sub:#8a7d68;
+  --gold:#b99355;
+  --gold-deep:#9a7438;
+  --red:#d9534f;
+  --green:#3f9d6d;
+  --purple:#8a6ac8;
+  --cyan:#3fa8b8;
+  --line:rgba(185,147,85,.18);
+  --line-soft:rgba(44,36,24,.08);
+  --shadow:0 10px 30px -12px rgba(80,60,30,.18);
+  --shadow-hover:0 18px 44px -16px rgba(80,60,30,.28);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:radial-gradient(1100px 620px at 50% -10%, var(--bg2) 0%, var(--bg1) 46%, var(--bg0) 100%);
+  font-family:"LXGW WenKai",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1200px 500px at 50% -8%, #fffdf7 0%, var(--bg) 55%, var(--bg2) 100%);
   color:var(--ink);
   min-height:100%;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-/* 背景光晕层 */
-.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:0}
-.bg-glow::before,.bg-glow::after{
-  content:"";position:absolute;border-radius:50%;
-  filter:blur(90px);opacity:.5;
-}
-.bg-glow::before{
-  width:600px;height:300px;left:50%;bottom:-80px;transform:translateX(-50%);
-  background:radial-gradient(600px 300px at 50% 120%, rgba(230,185,92,.20), transparent 72%);
-}
-.bg-glow::after{
-  width:500px;height:500px;right:-160px;top:-160px;
-  background:radial-gradient(circle, rgba(180,140,255,.14), transparent 70%);
-}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* 装饰：极淡的金色墨点/光斑 */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco i{position:absolute;border-radius:50%;background:radial-gradient(circle, rgba(185,147,85,.10), transparent 70%);filter:blur(30px)}
+.deco i:nth-child(1){width:420px;height:420px;right:-120px;top:-140px}
+.deco i:nth-child(2){width:360px;height:360px;left:-120px;bottom:-100px;background:radial-gradient(circle, rgba(138,106,200,.08), transparent 70%)}
+.deco i:nth-child(3){width:280px;height:280px;left:50%;top:38%;transform:translateX(-50%);background:radial-gradient(circle, rgba(63,157,109,.06), transparent 70%)}
 
-.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:54px 22px 64px}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:60px 22px 70px}
 
-/* 顶部 */
-.hero{text-align:center;margin-bottom:48px}
-.hero .kicker{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:12px;letter-spacing:.42em;color:var(--gold);
-  text-transform:uppercase;font-weight:600;margin-bottom:20px;
+/* 顶部：毛体大标题 */
+.hero{text-align:center;margin-bottom:52px}
+.hero .logo{
+  font-family:"LXGW WenKai",serif;
+  font-size:clamp(38px,8vw,60px);
+  font-weight:700;
+  color:var(--ink);
+  letter-spacing:.02em;
+  line-height:1.2;
+  margin-bottom:12px;
 }
-.hero .kicker::before,.hero .kicker::after{
-  content:"";width:34px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold));opacity:.5;
+.hero .logo .laerrus{
+  font-family:"MaoCao",serif;
+  font-weight:700;
+  color:var(--gold-deep);
+  letter-spacing:.06em;
 }
-.hero .kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
-.hero h1{
-  font-size:clamp(40px,8vw,60px);font-weight:800;letter-spacing:.02em;line-height:1.1;
-  background:linear-gradient(120deg,#fff 0%,var(--gold-hi) 42%,var(--gold) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  margin-bottom:16px;
+.hero .logo-en{
+  font-size:13px;letter-spacing:.5em;color:var(--sub);
+  text-transform:uppercase;margin-bottom:22px;
 }
-.hero .sub{color:var(--sub);font-size:16px;letter-spacing:.08em;line-height:1.9}
+.hero .line{width:64px;height:2px;margin:0 auto 18px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.hero .sub{color:var(--sub);font-size:16px;letter-spacing:.1em;line-height:1.9}
 
 /* 网格 */
-.grid{display:flex;flex-direction:column;gap:20px}
+.grid{display:flex;flex-direction:column;gap:18px}
 
 .card{
   position:relative;display:block;text-decoration:none;color:inherit;
-  border-radius:22px;padding:30px 30px 28px;overflow:hidden;
-  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  border-radius:18px;padding:26px 28px 24px;overflow:hidden;
+  background:var(--card);
   border:1px solid var(--line-soft);
-  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  transition:transform .25s cubic-bezier(.2,.7,.3,1), border-color .25s, box-shadow .25s;
-}
-.card::before{
-  content:"";position:absolute;inset:0;border-radius:22px;padding:1px;
-  background:linear-gradient(140deg, var(--card-glow, rgba(230,185,92,.4)), transparent 40%, transparent 70%, var(--card-glow2, rgba(230,185,92,.15)));
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:.72;transition:opacity .25s;
-  pointer-events:none;
+  box-shadow:var(--shadow);
+  transition:transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s, border-color .25s;
 }
 .card:hover{
   transform:translateY(-4px);
-  border-color:var(--line);
-  box-shadow:0 24px 60px -24px rgba(0,0,0,.7), 0 0 0 1px rgba(230,185,92,.06);
+  border-color:var(--card-line, var(--line));
+  box-shadow:var(--shadow-hover);
 }
-.card:hover::before{opacity:1}
 .card .ico{
-  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  font-size:26px;margin-bottom:18px;
-  background:var(--card-ico-bg, rgba(230,185,92,.12));
-  box-shadow:inset 0 0 0 1px var(--card-glow, rgba(230,185,92,.25));
+  width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:25px;margin-bottom:16px;
+  background:var(--card-ico-bg, rgba(185,147,85,.12));
 }
 .card .badge{
-  position:absolute;top:22px;right:24px;font-size:11px;letter-spacing:.06em;
-  padding:4px 12px;border-radius:999px;font-weight:600;
-  background:var(--card-ico-bg, rgba(230,185,92,.12));
-  color:var(--card-txt, var(--gold));
-  border:1px solid var(--card-glow, rgba(230,185,92,.25));
+  position:absolute;top:20px;right:22px;font-size:11px;letter-spacing:.08em;
+  padding:3px 12px;border-radius:999px;font-weight:600;
+  background:var(--card-ico-bg, rgba(185,147,85,.12));
+  color:var(--card-txt, var(--gold-deep));
 }
-.card .title{font-size:24px;font-weight:800;margin-bottom:8px;letter-spacing:.01em}
-.card .title .mark{color:var(--card-txt, var(--gold))}
+.card .title{font-size:22px;font-weight:700;margin-bottom:7px;letter-spacing:.02em}
+.card .title .mark{color:var(--card-txt, var(--gold-deep))}
 .card .desc{color:var(--sub);font-size:14px;line-height:1.75}
-.card .meta{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
-.card .meta .dot{width:5px;height:5px;border-radius:50%;background:var(--card-txt,var(--gold));opacity:.7}
+.card .meta{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.card .meta .dot{width:5px;height:5px;border-radius:50%;background:var(--card-txt,var(--gold));opacity:.75}
 .card .arrow{
-  position:absolute;right:26px;bottom:24px;font-size:22px;opacity:.35;
-  transition:opacity .25s, transform .25s;
+  position:absolute;right:24px;bottom:22px;font-size:20px;color:var(--card-txt,var(--gold));
+  opacity:.4;transition:opacity .25s, transform .25s;
 }
-.card:hover .arrow{opacity:.9;transform:translateX(4px)}
+.card:hover .arrow{opacity:1;transform:translateX(4px)}
 
-/* 大入口（主站级） */
+/* 大入口 */
 .card.big{
-  padding:44px 32px 40px;
-  background:linear-gradient(160deg, rgba(230,185,92,.10) 0%, rgba(255,255,255,.02) 45%, rgba(180,140,255,.05) 100%);
-  border:1px solid rgba(230,185,92,.28);
+  padding:40px 30px 36px;
+  background:linear-gradient(160deg, #fffdf7 0%, #fff 45%, #faf6ee 100%);
+  border:1px solid rgba(185,147,85,.32);
 }
-.card.big .ico{width:64px;height:64px;font-size:32px;border-radius:18px}
-.card.big .title{font-size:clamp(26px,4.5vw,34px)}
+.card.big .ico{width:62px;height:62px;font-size:31px;border-radius:16px}
+.card.big .title{font-size:clamp(24px,4vw,30px)}
 .card.big .desc{font-size:15px}
-.card.big::before{
-  background:linear-gradient(140deg, rgba(230,185,92,.7), rgba(240,215,154,.2) 40%, transparent 70%, rgba(180,140,255,.25));
+.card.big .crown{
+  position:absolute;top:20px;right:22px;font-size:22px;
+  color:var(--gold);animation:bob 2.4s ease-in-out infinite;
 }
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 
 /* 各卡配色 */
-.c-xizi  {--card-glow:rgba(230,185,92,.55); --card-glow2:rgba(230,185,92,.15); --card-ico-bg:rgba(230,185,92,.14); --card-txt:#e6b95c}
-.c-cook  {--card-glow:rgba(111,220,155,.5);  --card-glow2:rgba(111,220,155,.15); --card-ico-bg:rgba(111,220,155,.12); --card-txt:#6fdc9b}
-.c-high  {--card-glow:rgba(180,140,255,.55); --card-glow2:rgba(180,140,255,.15); --card-ico-bg:rgba(180,140,255,.12); --card-txt:#b48cff}
-.c-fire  {--card-glow:rgba(255,107,107,.55); --card-glow2:rgba(111,224,232,.18); --card-ico-bg:rgba(255,107,107,.13); --card-txt:#ff6b6b}
+.c-xizi  {--card-txt:#b99355; --card-ico-bg:rgba(185,147,85,.14); --card-line:rgba(185,147,85,.35)}
+.c-cook  {--card-txt:#3f9d6d; --card-ico-bg:rgba(63,157,109,.13); --card-line:rgba(63,157,109,.3)}
+.c-high  {--card-txt:#8a6ac8; --card-ico-bg:rgba(138,106,200,.12); --card-line:rgba(138,106,200,.3)}
+.c-fire  {--card-txt:#d9534f; --card-ico-bg:rgba(217,83,79,.12);  --card-line:rgba(217,83,79,.3)}
 
 /* 随机提示 */
-.rand-hint{font-size:12px;color:var(--card-txt);margin-top:14px;opacity:.9}
+.rand-hint{font-size:12px;color:var(--card-txt);margin-top:13px;opacity:.95}
 .rand-hint .dice{display:inline-block;animation:spin 1.6s ease-in-out infinite}
 @keyframes spin{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
 
-.foot{text-align:center;margin-top:52px;color:var(--sub);font-size:12px;letter-spacing:.06em;line-height:2}
-.foot .sep{color:var(--gold);opacity:.5;margin:0 10px}
+.foot{text-align:center;margin-top:54px;color:var(--sub);font-size:12px;letter-spacing:.08em;line-height:2}
+.foot .sep{color:var(--gold);opacity:.6;margin:0 10px}
 
 @media (max-width:600px){
-  .wrap{padding:40px 16px 50px}
-  .card{padding:24px 20px 22px}
-  .card.big{padding:32px 22px 30px}
-  .card .title{font-size:20px}
-  .card .badge{top:18px;right:18px}
-  .hero h1{font-size:38px}
+  .wrap{padding:44px 16px 56px}
+  .card{padding:22px 18px 20px}
+  .card.big{padding:30px 20px 28px}
+  .card .title{font-size:19px}
+  .hero .logo{font-size:40px}
 }
 @media (prefers-reduced-motion:reduce){
   .card,.card:hover{transition:none;transform:none}
   .rand-hint .dice{animation:none}
+  .card.big .crown{animation:none}
 }
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
-<canvas id="stars"></canvas>
+<div class="deco"><i></i><i></i><i></i></div>
 
 <div class="wrap">
   <div class="hero">
-    <div class="kicker">Xizi Park</div>
-    <h1>西子乐园</h1>
-    <div class="sub">一所学校 · 一间食堂 · 一所高中 · 一束烟火<br>欢迎回来，随便逛逛</div>
+    <div class="logo"><span class="laerrus">Laerrus</span> 项目总站</div>
+    <div class="logo-en">Laerrus Project Hub</div>
+    <div class="line"></div>
+    <div class="sub">一所学校 · 一间食堂 · 一所高中 · 一束烟火</div>
   </div>
 
   <div class="grid">
     <!-- 1. 西子学校模拟器（主站级大入口） -->
     <a class="card big c-xizi" href="https://xizi.me/" data-entry="xizi">
       <div class="ico">🏫</div>
-      <span class="badge">旗舰主站</span>
+      <span class="crown">👑</span>
       <div class="title">杭州西子实验学校 <span class="mark">模拟器</span></div>
       <div class="desc">回到西子，当一天学生或老师。三年青春、上百个选择、26 个小游戏，都在这里等你。</div>
       <div class="meta"><span class="dot"></span>26 小游戏 · 673 幕剧情 · 海量事件</div>
@@ -214,55 +214,14 @@ body{
   </div>
 
   <div class="foot">
-    西子乐园 · 由西子工作室出品
+    Laerrus 项目总站
     <span class="sep">·</span>
-    问题反馈请联系站长
+    由西子工作室出品
   </div>
 </div>
 
 <script>
 (function(){
-  // ---- 星空粒子背景 ----
-  var c = document.getElementById('stars');
-  var ctx = c.getContext('2d');
-  var W, H, stars = [];
-  function resize(){
-    W = c.width = window.innerWidth;
-    H = c.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  var N = Math.min(90, Math.floor(window.innerWidth * window.innerHeight / 14000));
-  for(var i=0;i<N;i++){
-    stars.push({
-      x:Math.random()*W, y:Math.random()*H,
-      r:Math.random()*1.4+0.3,
-      a:Math.random()*0.5+0.15,
-      tw:Math.random()*0.02+0.005,
-      ph:Math.random()*Math.PI*2
-    });
-  }
-  function drawStars(t){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<stars.length;i++){
-      var s = stars[i];
-      var alpha = s.a * (0.6 + 0.4*Math.sin(t*s.tw + s.ph));
-      ctx.globalAlpha = Math.max(0, alpha);
-      ctx.fillStyle = '#f0d79a';
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function loop(t){
-    drawStars(t || 0);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-
-  // ---- 随机进入 ----
   var cookEntry = document.getElementById('cookEntry');
   if(cookEntry){
     cookEntry.addEventListener('click', function(e){
