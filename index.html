@@ -216,6 +216,8 @@ body.tech .foot-sign{color:var(--cyan)}
 
 /* 象棋卡片配色 */
 .c-chess{--card-txt:#b06a3a;--card-ico-bg:rgba(176,106,58,.13);--card-line:rgba(176,106,58,.3)}
+/* DS API 卡片配色 */
+.c-api{--card-txt:#3f7dd6;--card-ico-bg:rgba(63,125,214,.13);--card-line:rgba(63,125,214,.3)}
 
 /* 美术切换按钮 */
 .theme-toggle{
@@ -369,6 +371,15 @@ async function load(){
       <div class="desc">红黑对弈，经典象棋。楚河汉界，落子无悔。</div>
       <span class="arrow">→</span>
     </a>
+
+    <!-- 6. DeepSeek API 直连中转台 -->
+    <a class="card c-api" href="ds-api.html" data-entry="api">
+      <div class="ico">🤖</div>
+      <span class="badge">免登录</span>
+      <div class="title">DS API <span class="mark">· DeepSeek 直连</span></div>
+      <div class="desc">自带 Key、流式对话、支持图片。免登录直达 DeepSeek 官方 API。</div>
+      <span class="arrow">→</span>
+    </a>
   </div>
 
   <div class="foot">
@@ -385,8 +396,10 @@ async function load(){
       <a href="https://yan.xizi.me/">烟火</a>
       <span class="sep">·</span>
       <a href="chess.html">楚河棋局</a>
+      <span class="sep">·</span>
+      <a href="ds-api.html">DS API</a>
     </div>
-    <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 · 一局棋局 —— 谢谢你来过。</div>
+    <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 · 一局棋局 · 一个 API 中转台 —— 谢谢你来过。</div>
   </div>
 </div>
 
@@ -398,6 +411,7 @@ async function load(){
     <a class="wheel-item" data-entry="high" href="https://high.xizi.me/" title="东子高中">🎒<span>东子高中</span></a>
     <a class="wheel-item" data-entry="fire" href="#" title="烟火">🎆<span>烟火</span></a>
     <a class="wheel-item" data-entry="chess" href="chess.html" title="楚河棋局">♟️<span>楚河棋局</span></a>
+    <a class="wheel-item" data-entry="api" href="ds-api.html" title="DS API">🤖<span>DS API</span></a>
   </div>
   <button class="wheel-btn" id="wheelDown" type="button" aria-label="下一个">▼</button>
 </nav>
