@@ -158,6 +158,122 @@ body{
   .card .title{font-size:19px}
   .hero .logo{font-size:40px}
 }
+/* ==================== 美术切换：技术风格 ==================== */
+body.tech{
+  --bg:#0b0f14;--bg2:#070a0e;
+  --card:#12161d;--ink:#dbe4ee;--sub:#7d8897;
+  --gold:#58a6ff;--gold-deep:#79c0ff;
+  --red:#ff7b72;--green:#3fb950;--purple:#bc8cff;--cyan:#39c5cf;
+  --line:rgba(88,166,255,.25);--line-soft:rgba(139,148,158,.16);
+  --shadow:0 0 0 1px rgba(88,166,255,.05),0 12px 32px -16px rgba(0,0,0,.6);
+  --shadow-hover:0 0 0 1px rgba(88,166,255,.25),0 18px 44px -16px rgba(0,0,0,.7);
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
+  background:
+    radial-gradient(1200px 500px at 50% -8%, #16202b 0%, var(--bg) 55%, var(--bg2) 100%);
+}
+body.tech .hero .logo{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink)}
+body.tech .hero .logo .laerrus{font-family:inherit;color:var(--cyan)}
+body.tech .hero .line{background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+
+/* 代码满天飞 */
+.code-rain{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:0;transition:opacity .5s ease}
+body.tech .code-rain{opacity:1}
+.code-frag{
+  position:absolute;margin:0;white-space:pre;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12px;line-height:1.7;color:rgba(88,166,255,.15);
+  animation:drift 9s ease-in-out infinite;
+}
+.code-frag.g{color:rgba(63,185,80,.14)}
+.code-frag.p{color:rgba(188,140,255,.14)}
+.code-frag.c{color:rgba(57,197,207,.14)}
+.code-frag.f1{top:8%;left:4%;animation-duration:11s}
+.code-frag.f2{top:20%;right:5%;animation-duration:9s;animation-delay:-3s}
+.code-frag.f3{top:46%;left:7%;animation-duration:13s;animation-delay:-5s}
+.code-frag.f4{top:64%;right:8%;animation-duration:10s;animation-delay:-2s}
+.code-frag.f5{top:78%;left:14%;animation-duration:12s;animation-delay:-7s}
+.code-frag.f6{top:32%;left:38%;animation-duration:14s;animation-delay:-4s}
+@keyframes drift{
+  0%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-26px) rotate(2deg)}
+  100%{transform:translateY(0) rotate(-2deg)}
+}
+
+/* 技术风下卡片/页脚适配 */
+body.tech .card.big{
+  background:linear-gradient(160deg,#141a23 0%,#12161d 45%,#0e131a 100%);
+  border:1px solid rgba(88,166,255,.28);
+}
+body.tech .card .title .mark{color:var(--cyan)}
+body.tech .card .ico{background:rgba(88,166,255,.12)}
+body.tech .card .badge{background:rgba(88,166,255,.12);color:var(--cyan)}
+body.tech .card .meta .dot{background:var(--cyan)}
+body.tech .card .arrow{color:var(--cyan)}
+body.tech .card .rand-hint{color:var(--cyan)}
+body.tech .card.big .crown{color:var(--cyan)}
+body.tech .foot-links a:hover{color:var(--cyan)}
+body.tech .foot-sign{color:var(--cyan)}
+
+/* 象棋卡片配色 */
+.c-chess{--card-txt:#b06a3a;--card-ico-bg:rgba(176,106,58,.13);--card-line:rgba(176,106,58,.3)}
+
+/* 美术切换按钮 */
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;
+  padding:8px 16px;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:13px;letter-spacing:.06em;color:var(--ink);
+  background:var(--card);border:1px solid var(--line-soft);
+  box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
+}
+.theme-toggle:hover{border-color:var(--line);transform:translateY(-2px)}
+.theme-toggle .tt-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--gold);
+  transition:background .3s,box-shadow .3s;
+}
+body.tech .theme-toggle .tt-dot{background:var(--cyan);box-shadow:0 0 12px 0 rgba(57,197,207,.5)}
+.theme-toggle .tt-state{color:var(--sub);transition:color .3s}
+body.tech .theme-toggle .tt-state{color:var(--cyan)}
+
+/* 右侧滚轮选择器 */
+.wheel{
+  position:fixed;right:14px;top:50%;transform:translateY(-50%);
+  z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.wheel-btn{
+  width:34px;height:34px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line-soft);background:var(--card);color:var(--sub);
+  font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);transition:color .2s,border-color .2s;
+}
+.wheel-btn:hover{color:var(--gold-deep);border-color:var(--line)}
+.wheel-track{
+  display:flex;flex-direction:column;gap:8px;padding:8px 4px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line-soft);box-shadow:var(--shadow);
+}
+.wheel-item{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:10px;text-decoration:none;
+  font-size:20px;background:transparent;border:1px solid transparent;
+  transition:transform .2s,background .2s,border-color .2s;
+}
+.wheel-item span{
+  position:absolute;right:52px;top:50%;transform:translateY(-50%);
+  white-space:nowrap;font-size:12px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line-soft);border-radius:8px;padding:4px 10px;
+  opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--shadow);
+}
+.wheel-item:hover span{opacity:1}
+.wheel-item:hover{transform:scale(1.08);background:rgba(185,147,85,.1)}
+.wheel-item.active{background:rgba(185,147,85,.12);border-color:var(--gold);transform:scale(1.12)}
+body.tech .wheel-item:hover{background:rgba(88,166,255,.12)}
+body.tech .wheel-item.active{border-color:var(--cyan);background:rgba(88,166,255,.14)}
+@media (max-width:600px){.wheel{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .code-frag{animation:none}
+  .theme-toggle,.theme-toggle:hover{transition:none;transform:none}
+  .wheel-item,.wheel-item:hover,.wheel-item.active{transition:none;transform:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   .card,.card:hover{transition:none;transform:none}
   .rand-hint .dice{animation:none}
@@ -168,12 +284,40 @@ body{
 <body>
 <div class="deco"><i></i><i></i><i></i></div>
 
+<div class="code-rain" aria-hidden="true">
+  <pre class="code-frag f1">function hello(){ return 'hi'; }
+const theme = { color:'#0ff' };</pre>
+  <pre class="code-frag f2 g">import { render } from './ui.js';
+class Game { constructor(n){ this.name=n } }</pre>
+  <pre class="code-frag f3 p">:root {
+  --cyan:#22d3ee;
+  --green:#4ade80;
+}</pre>
+  <pre class="code-frag f4 c">/* 注释：只是一段无害示例 */
+async function load(){
+  const res = await fetch('/api/ping');
+  return res.json();
+}</pre>
+  <pre class="code-frag f5 g">const styles = {
+  display: 'flex',
+  gap: '16px'
+};</pre>
+  <pre class="code-frag f6 p">function fib(n){
+  return n &lt; 2 ? n : fib(n-1)+fib(n-2);
+}</pre>
+</div>
+
 <div class="wrap">
   <div class="hero">
     <div class="logo"><span class="laerrus">Laerrus</span> 项目总站</div>
     <div class="logo-en">Laerrus Project Hub</div>
     <div class="line"></div>
     <div class="sub">一所学校 · 一间食堂 · 一所高中 · 一束烟火</div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+      <span class="tt-dot"></span>
+      <span>美术切换</span>
+      <span class="tt-state" id="ttState">极简</span>
+    </button>
   </div>
 
   <div class="grid">
@@ -216,6 +360,15 @@ body{
       <div class="rand-hint"><span class="dice">🎆</span> 点我 · 随机进入烟火</div>
       <span class="arrow">→</span>
     </a>
+
+    <!-- 5. 楚河棋局·中国象棋 -->
+    <a class="card c-chess" href="chess.html" data-entry="chess">
+      <div class="ico">♟️</div>
+      <span class="badge">经典</span>
+      <div class="title">楚河棋局 <span class="mark">· 中国象棋</span></div>
+      <div class="desc">红黑对弈，经典象棋。楚河汉界，落子无悔。</div>
+      <span class="arrow">→</span>
+    </a>
   </div>
 
   <div class="foot">
@@ -230,29 +383,104 @@ body{
       <a href="https://high.xizi.me/">东子高中</a>
       <span class="sep">·</span>
       <a href="https://yan.xizi.me/">烟火</a>
+      <span class="sep">·</span>
+      <a href="chess.html">楚河棋局</a>
     </div>
-    <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 —— 谢谢你来过。</div>
+    <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 · 一局棋局 —— 谢谢你来过。</div>
   </div>
 </div>
 
+<nav class="wheel" id="gameWheel" aria-label="游戏快速切换">
+  <button class="wheel-btn" id="wheelUp" type="button" aria-label="上一个">▲</button>
+  <div class="wheel-track" id="wheelTrack">
+    <a class="wheel-item active" data-entry="xizi" href="https://xizi.me/" title="西子学校模拟器">🏫<span>西子学校模拟器</span></a>
+    <a class="wheel-item" data-entry="cook" href="#" title="西子食堂">🍳<span>西子食堂</span></a>
+    <a class="wheel-item" data-entry="high" href="https://high.xizi.me/" title="东子高中">🎒<span>东子高中</span></a>
+    <a class="wheel-item" data-entry="fire" href="#" title="烟火">🎆<span>烟火</span></a>
+    <a class="wheel-item" data-entry="chess" href="chess.html" title="楚河棋局">♟️<span>楚河棋局</span></a>
+  </div>
+  <button class="wheel-btn" id="wheelDown" type="button" aria-label="下一个">▼</button>
+</nav>
+
 <script>
 (function(){
+  function goCook(){
+    var url = Math.random() < 0.5 ? 'https://cook.xizi.me/' : 'https://game.xizi.me/';
+    window.location.href = url;
+  }
+  function goFire(){
+    var doors = ['https://yan.xizi.me/','https://spring.xizi.me/','https://2027.xizi.me/'];
+    window.location.href = doors[Math.floor(Math.random()*doors.length)];
+  }
+
   var cookEntry = document.getElementById('cookEntry');
   if(cookEntry){
-    cookEntry.addEventListener('click', function(e){
-      e.preventDefault();
-      var url = Math.random() < 0.5 ? 'https://cook.xizi.me/' : 'https://game.xizi.me/';
-      window.location.href = url;
-    });
+    cookEntry.addEventListener('click', function(e){ e.preventDefault(); goCook(); });
   }
   var fireEntry = document.getElementById('fireEntry');
   if(fireEntry){
-    fireEntry.addEventListener('click', function(e){
-      e.preventDefault();
-      var doors = ['https://yan.xizi.me/','https://spring.xizi.me/','https://2027.xizi.me/'];
-      var url = doors[Math.floor(Math.random()*doors.length)];
-      window.location.href = url;
+    fireEntry.addEventListener('click', function(e){ e.preventDefault(); goFire(); });
+  }
+
+  /* ===== 美术切换 ===== */
+  var toggle = document.getElementById('themeToggle');
+  var ttState = document.getElementById('ttState');
+  function applyTheme(tech){
+    document.body.classList.toggle('tech', tech);
+    if(toggle){ toggle.setAttribute('aria-pressed', tech ? 'true' : 'false'); }
+    if(ttState){ ttState.textContent = tech ? '技术' : '极简'; }
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem('laerrus-tech'); }catch(e){}
+  applyTheme(saved === '1');
+  if(toggle){
+    toggle.addEventListener('click', function(){
+      var tech = !document.body.classList.contains('tech');
+      applyTheme(tech);
+      try{ localStorage.setItem('laerrus-tech', tech ? '1' : '0'); }catch(e){}
     });
+  }
+
+  /* ===== 右侧滚轮选择器 ===== */
+  var wheel = document.getElementById('gameWheel');
+  if(wheel){
+    var items = Array.prototype.slice.call(wheel.querySelectorAll('.wheel-item'));
+    var current = 0;
+    function setActive(i){
+      current = (i + items.length) % items.length;
+      items.forEach(function(it, idx){ it.classList.toggle('active', idx === current); });
+    }
+    function activate(){
+      var it = items[current];
+      if(!it) return;
+      var entry = it.getAttribute('data-entry');
+      if(entry === 'cook'){ goCook(); }
+      else if(entry === 'fire'){ goFire(); }
+      else { window.location.href = it.getAttribute('href'); }
+    }
+    wheel.addEventListener('wheel', function(e){
+      e.preventDefault();
+      var dir = e.deltaY > 0 ? 1 : -1;
+      setActive(current + dir);
+    }, {passive:false});
+    var up = document.getElementById('wheelUp');
+    var down = document.getElementById('wheelDown');
+    if(up){ up.addEventListener('click', function(){ setActive(current - 1); }); }
+    if(down){ down.addEventListener('click', function(){ setActive(current + 1); }); }
+    items.forEach(function(it, idx){
+      it.addEventListener('click', function(e){
+        e.preventDefault();
+        setActive(idx);
+        activate();
+      });
+    });
+    wheel.setAttribute('tabindex', '0');
+    wheel.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowUp'){ e.preventDefault(); setActive(current - 1); }
+      else if(e.key === 'ArrowDown'){ e.preventDefault(); setActive(current + 1); }
+      else if(e.key === 'Enter'){ e.preventDefault(); activate(); }
+    });
+    setActive(0);
   }
 })();
 </script>
