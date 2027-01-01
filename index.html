@@ -218,6 +218,10 @@ body.tech .foot-sign{color:var(--cyan)}
 .c-chess{--card-txt:#b06a3a;--card-ico-bg:rgba(176,106,58,.13);--card-line:rgba(176,106,58,.3)}
 /* DS API 卡片配色 */
 .c-api{--card-txt:#3f7dd6;--card-ico-bg:rgba(63,125,214,.13);--card-line:rgba(63,125,214,.3)}
+/* 无码转换器卡片配色 */
+.c-conv{--card-txt:#4dd0c9;--card-ico-bg:rgba(77,208,201,.13);--card-line:rgba(77,208,201,.3)}
+/* 强制复制卡片配色 */
+.c-clip{--card-txt:#e8b34d;--card-ico-bg:rgba(232,179,77,.13);--card-line:rgba(232,179,77,.3)}
 
 /* 美术切换按钮 */
 .theme-toggle{
@@ -372,12 +376,30 @@ async function load(){
       <span class="arrow">→</span>
     </a>
 
-    <!-- 6. DeepSeek API 直连中转台 -->
+    <!-- 6. Xizi AI 多模型直连中枢 -->
     <a class="card c-api" href="ds-api.html" data-entry="api">
       <div class="ico">🤖</div>
       <span class="badge">免登录</span>
-      <div class="title">DS API <span class="mark">· DeepSeek 直连</span></div>
-      <div class="desc">自带 Key、流式对话、支持图片。免登录直达 DeepSeek 官方 API。</div>
+      <div class="title">Xizi AI <span class="mark">· 多模型中枢</span></div>
+      <div class="desc">DeepSeek 优先，支持 OpenAI / 通义 / 智谱 / Kimi。文件接收、token 统计、多窗口。</div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- 7. 无码解析转换器 -->
+    <a class="card c-conv" href="video-converter.html" data-entry="conv">
+      <div class="ico">🎬</div>
+      <span class="badge">4K · 高帧率</span>
+      <div class="title">无码转换器 <span class="mark">· 视频解析</span></div>
+      <div class="desc">导入视频解析分辨率 / 帧率 / 码率 / 时长，导出帧图或转 WebM。</div>
+      <span class="arrow">→</span>
+    </a>
+
+    <!-- 8. 强制复制·自动粘贴 -->
+    <a class="card c-clip" href="clip-copy.html" data-entry="clip">
+      <div class="ico">🔓</div>
+      <span class="badge">利器</span>
+      <div class="title">强制复制 <span class="mark">· 自动粘贴</span></div>
+      <div class="desc">绕过网页禁复制限制，读取剪贴板，一键自动粘贴到目标输入框。</div>
       <span class="arrow">→</span>
     </a>
   </div>
@@ -397,9 +419,13 @@ async function load(){
       <span class="sep">·</span>
       <a href="chess.html">楚河棋局</a>
       <span class="sep">·</span>
-      <a href="ds-api.html">DS API</a>
+      <a href="ds-api.html">Xizi AI</a>
+      <span class="sep">·</span>
+      <a href="video-converter.html">无码转换器</a>
+      <span class="sep">·</span>
+      <a href="clip-copy.html">强制复制</a>
     </div>
-    <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 · 一局棋局 · 一个 API 中转台 —— 谢谢你来过。</div>
+    <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 · 一局棋局 · 一个 AI 中枢 —— 谢谢你来过。</div>
   </div>
 </div>
 
@@ -411,7 +437,9 @@ async function load(){
     <a class="wheel-item" data-entry="high" href="https://high.xizi.me/" title="东子高中">🎒<span>东子高中</span></a>
     <a class="wheel-item" data-entry="fire" href="#" title="烟火">🎆<span>烟火</span></a>
     <a class="wheel-item" data-entry="chess" href="chess.html" title="楚河棋局">♟️<span>楚河棋局</span></a>
-    <a class="wheel-item" data-entry="api" href="ds-api.html" title="DS API">🤖<span>DS API</span></a>
+    <a class="wheel-item" data-entry="api" href="ds-api.html" title="Xizi AI">🤖<span>Xizi AI</span></a>
+    <a class="wheel-item" data-entry="conv" href="video-converter.html" title="无码转换器">🎬<span>无码转换器</span></a>
+    <a class="wheel-item" data-entry="clip" href="clip-copy.html" title="强制复制">🔓<span>强制复制</span></a>
   </div>
   <button class="wheel-btn" id="wheelDown" type="button" aria-label="下一个">▼</button>
 </nav>
