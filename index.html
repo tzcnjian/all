@@ -222,6 +222,8 @@ body.tech .foot-sign{color:var(--cyan)}
 .c-conv{--card-txt:#4dd0c9;--card-ico-bg:rgba(77,208,201,.13);--card-line:rgba(77,208,201,.3)}
 /* 强制复制卡片配色 */
 .c-clip{--card-txt:#e8b34d;--card-ico-bg:rgba(232,179,77,.13);--card-line:rgba(232,179,77,.3)}
+/* 网页采集器卡片配色 */
+.c-webclip{--card-txt:#c86dd7;--card-ico-bg:rgba(200,109,215,.13);--card-line:rgba(200,109,215,.3)}
 
 /* 美术切换按钮 */
 .theme-toggle{
@@ -402,6 +404,15 @@ async function load(){
       <div class="desc">绕过网页禁复制限制，读取剪贴板，一键自动粘贴到目标输入框。</div>
       <span class="arrow">→</span>
     </a>
+
+    <!-- 9. 网页采集器 -->
+    <a class="card c-webclip" href="web-clip.html" data-entry="webclip">
+      <div class="ico">🧲</div>
+      <span class="badge">NEW</span>
+      <div class="title">网页采集器 <span class="mark">· 可绑定复制</span></div>
+      <div class="desc">绑定网站、强制复制、自动滚动采集全文，勾选一键发送到 Xizi AI。</div>
+      <span class="arrow">→</span>
+    </a>
   </div>
 
   <div class="foot">
@@ -425,6 +436,8 @@ async function load(){
       <span class="sep">·</span>
       <a href="clip-copy.html">强制复制</a>
       <span class="sep">·</span>
+      <a href="web-clip.html">网页采集器</a>
+      <span class="sep">·</span>
       <a href="download.html">下载中心</a>
     </div>
     <div class="foot-sign">🎓 一所学校 · 一间食堂 · 一所高中 · 一束烟火 · 一局棋局 · 一个 AI 中枢 —— 谢谢你来过。</div>
@@ -442,6 +455,7 @@ async function load(){
     <a class="wheel-item" data-entry="api" href="ds-api.html" title="Xizi AI">🤖<span>Xizi AI</span></a>
     <a class="wheel-item" data-entry="conv" href="video-converter.html" title="无码转换器">🎬<span>无码转换器</span></a>
     <a class="wheel-item" data-entry="clip" href="clip-copy.html" title="强制复制">🔓<span>强制复制</span></a>
+    <a class="wheel-item" data-entry="webclip" href="web-clip.html" title="网页采集器">🧲<span>网页采集器</span></a>
   </div>
   <button class="wheel-btn" id="wheelDown" type="button" aria-label="下一个">▼</button>
 </nav>
